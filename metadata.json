@@ -1,0 +1,5 @@
+{
+  "name": "Gakaxy Pattern",
+  "description": "An AI-powered tool for college students to analyze previous year's exam papers (FAT & SEM) and predict the most repetitive and high-probability questions for upcoming exams using Gemini.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,226 @@
+/* Use Poppins as the base font */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+  color: #fff;
+  overflow: hidden; /* Prevent scrollbars from the background */
+  height: 100vh;
+}
+
+/* New Pure CSS Animated Background */
+/* Source: https://codepen.io/WebSonick/pen/vYooYwm */
+@function random_range($min, $max) {
+  $rand: random();
+  $random_range: $min + floor($rand * (($max - $min) + 1));
+  @return $random_range;
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  transform: rotate(-45deg);
+}
+
+.star {
+  $star-count: 50;
+  --star-color: #E2E2E2;
+  --star-tail-length: 6em;
+  --star-tail-height: 2px;
+  --star-width: calc(var(--star-tail-length) / 6);
+  --fall-duration: 9s;
+  --tail-fade-duration: 0.5s;
+
+  position: absolute;
+  top: var(--top-offset);
+  left: 0;
+  width: var(--star-tail-length);
+  height: var(--star-tail-height);
+  color: var(--star-color);
+  background: linear-gradient(45deg, currentColor, transparent);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px currentColor);
+  transform: translate3d(104em, 0, 0);
+  animation: fall var(--fall-duration) var(--fall-delay) linear infinite, tail-fade var(--fall-duration) var(--fall-delay) linear infinite;
+
+  @for $i from 1 through $star-count {
+    &:nth-child(#{$i}) {
+      --star-tail-length: #{random_range(500, 750) / 100}em;
+      --top-offset: #{random_range(0, 10000) / 100}vh;
+      --fall-duration: #{random_range(6, 12)}s;
+      --fall-delay: #{random_range(0, 10000) / 1000}s;
+    }
+  }
+
+  &::before, &::after {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: calc(var(--star-width) / -2);
+    width: var(--star-width);
+    height: 100%;
+    background: linear-gradient(45deg, transparent, currentColor, transparent);
+    border-radius: 50%;
+    transform: translate3d(6em, 0, 0);
+  }
+
+  &::before {
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(-30em, 0, 0);
+  }
+}
+
+@keyframes tail-fade {
+  0%, 50% {
+    width: var(--star-tail-length);
+    opacity: 1;
+  }
+
+  70%, 80% {
+    width: 0;
+    opacity: 0.4;
+  }
+
+  100% {
+    width: 0;
+    opacity: 0;
+  }
+}
+
+
+/* Glassmorphism Container */
+.glass-container {
+  background: rgba(15, 23, 42, 0.5); /* slate-900 with more alpha */
+  border-radius: 1rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Animated Buttons */
+.animated-button {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+  transition: all 0.3s ease-in-out;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(251, 146, 60, 0.4); /* Clearer orange border */
+}
+
+.animated-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px 0px var(--tw-gradient-from); /* More prominent glow */
+  border-color: rgba(251, 191, 36, 0.7); /* Brighter orange border on hover */
+}
+
+.animated-button span {
+  position: relative;
+  z-index: 1;
+}
+
+.animated-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: all 650ms;
+}
+
+.animated-button:hover::before {
+  left: 100%;
+}
+
+/* Call to Action Button */
+.animated-button-call-to-action {
+  background-size: 200% auto;
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+  animation: breathing-glow 4s ease-in-out infinite;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(251, 146, 60, 0.5);
+}
+
+.animated-button-call-to-action:hover {
+  animation-play-state: paused;
+  transform: scale(1.05);
+}
+
+@keyframes breathing-glow {
+  0% { box-shadow: 0 0 8px 0px var(--tw-gradient-from); background-position: 0% 50%; }
+  50% { box-shadow: 0 0 25px 8px var(--tw-gradient-from); background-position: 100% 50%; }
+  100% { box-shadow: 0 0 8px 0px var(--tw-gradient-from); background-position: 0% 50%; }
+}
+
+
+/* Upload Zone Animation */
+.upload-zone {
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  z-index: 1; /* ensure it's above pseudo-elements */
+}
+
+.upload-zone::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 7px;
+  background: conic-gradient(from 180deg at 50% 50%, #e600e6 0deg, #00f6ff 100deg, #e600e6 360deg);
+  animation: spin 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: -1;
+}
+
+.upload-zone:hover::before {
+  opacity: 1;
+}
+
+/* Custom Scrollbar for chat and results */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5); /* slate-500 with alpha */
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.8);
+}
+
+
+/* Loading spinner animations */
+@keyframes spin-fast {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+.animate-spin-fast {
+    animation: spin-fast 1.5s linear infinite;
+}
+
+.animate-spin-slow {
+    animation: spin-slow 3s linear infinite;
+}
